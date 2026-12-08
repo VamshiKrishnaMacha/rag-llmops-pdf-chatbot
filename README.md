@@ -1,3 +1,50 @@
+<p align="center"><img src="docs/portfolio-banner.svg" alt="RAG PDF Chatbot & LLMOps — system overview" width="100%"></p>
+<p align="center">
+  <img alt="LangChain" src="https://img.shields.io/badge/LangChain-0f3452?style=for-the-badge">
+  <img alt="ChromaDB" src="https://img.shields.io/badge/ChromaDB-0f3452?style=for-the-badge">
+  <img alt="Groq" src="https://img.shields.io/badge/Groq-0f3452?style=for-the-badge">
+  <img alt="LangSmith" src="https://img.shields.io/badge/LangSmith-0f3452?style=for-the-badge">
+  <img alt="Gradio" src="https://img.shields.io/badge/Gradio-0f3452?style=for-the-badge">
+</p>
+<p align="center"><a href="#system-at-a-glance"><img alt="Explore" src="https://img.shields.io/badge/EXPLORE-SYSTEM-0f766e?style=for-the-badge"></a> <a href="#project-navigation"><img alt="Source" src="https://img.shields.io/badge/BROWSE-SOURCE-2563eb?style=for-the-badge"></a> <a href="https://github.com/VamshiKrishnaMacha/rag-llmops-pdf-chatbot/issues"><img alt="Issues" src="https://img.shields.io/badge/OPEN-ISSUES-334155?style=for-the-badge"></a></p>
+
+## System at a glance
+
+| Plane | Components |
+|---|---|
+| Ingestion | PDF loading, chunking, BGE embeddings |
+| Retrieval | Chroma vector store and similarity search |
+| Generation | Groq Llama 3.3 via LangChain |
+| Observability | LangSmith traces |
+| Interface | Gradio |
+
+[Open the notebook](RAG_integration_with_llmops.ipynb) · [View screenshots](screenshots/)
+
+The original screenshots, architecture diagram and detailed workflow are retained below. Keep API keys outside committed notebooks and verify model availability before running.
+
+## Project navigation
+
+```mermaid
+flowchart LR
+ A["PDF chunks"] --> B["Vector retrieval"] --> C["Grounded response"]
+```
+
+[RAG_integration_with_llmops.ipynb](RAG_integration_with_llmops.ipynb) · [screenshots/](screenshots/) · [requirements.txt](requirements.txt) · [LICENSE](LICENSE)
+
+<details open><summary><b>Repository map — selected files</b></summary>
+
+```text
+├── RAG_integration_with_llmops.ipynb
+├── screenshots/
+├── requirements.txt
+└── LICENSE
+```
+</details>
+
+**Keywords:** LangChain · ChromaDB · Groq · LangSmith · Gradio · PDF chunks · Vector retrieval · Grounded response
+
+## Project documentation
+
 # rag-llmops-pdf-chatbot
 RAG-based PDF Chatbot built using LangChain, ChromaDB, Hugging Face Embeddings, Groq Llama 3.3, LangSmith Tracing, and Gradio. The system performs document ingestion, chunking, vector embedding generation, similarity search, and contextual question answering over PDF documents while providing observability through LangSmith.
 
@@ -127,4 +174,5 @@ Retrieval-Augmented Generation (RAG) Chatbot with LLMOps Monitoring
 ## Author
 
 Vamshi Krishna Macha
+
 
