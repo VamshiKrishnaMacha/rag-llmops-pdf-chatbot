@@ -8,11 +8,38 @@
 </p>
 <p align="center"><a href="#system-at-a-glance"><img alt="Explore" src="https://img.shields.io/badge/EXPLORE-SYSTEM-0f766e?style=for-the-badge"></a> <a href="#project-navigation"><img alt="Source" src="https://img.shields.io/badge/BROWSE-SOURCE-2563eb?style=for-the-badge"></a> <a href="https://github.com/VamshiKrishnaMacha/rag-llmops-pdf-chatbot/issues"><img alt="Issues" src="https://img.shields.io/badge/OPEN-ISSUES-334155?style=for-the-badge"></a></p>
 
+## Engineering case study
+
+<p align="center"><img src="docs/engineering-blueprint.svg" width="100%" alt="Retrieval-Augmented Generation: implementation blueprint and configuration"></p>
+
+A notebook-based retrieval-augmented generation system integrating document ingestion, semantic vector retrieval, context-conditioned generation and LLM observability. The inspected implementation uses all-MiniLM-L6-v2 (not BGE), Chroma, Groq and LangSmith.
+
+<p align="center"><a href="#implementation-evidence"><img src="https://img.shields.io/badge/IMPLEMENTATION-EVIDENCE-0F766E?style=for-the-badge" alt="Implementation evidence"></a> <a href="#validation-and-engineering-roadmap"><img src="https://img.shields.io/badge/VALIDATION-ROADMAP-2563EB?style=for-the-badge" alt="Validation roadmap"></a> <a href="https://github.com/VamshiKrishnaMacha/rag-llmops-pdf-chatbot"><img src="https://img.shields.io/badge/EXPLORE-SOURCE-334155?style=for-the-badge&logo=github" alt="Source repository"></a></p>
+
+### Implementation evidence
+
+| Engineering component | Evidence in repository |
+|---|---|
+| **Document ETL** | PyPDFLoader → CharacterTextSplitter; 1000-character chunks, 200 overlap |
+| **Dense retrieval** | Sentence Transformers all-MiniLM-L6-v2 → persistent Chroma store → top-3 retrieval |
+| **Inference orchestration** | RetrievalQA stuff chain with Groq Llama 3.3 70B, temperature 0, returned source documents |
+| **Observability** | LangSmith tracing configuration; Gradio interface |
+
+### Validation and engineering roadmap
+
+No benchmarked retrieval recall, faithfulness, latency or production SLA is established. Recommended evaluation: Recall@k, MRR, nDCG, groundedness, answer relevance, latency percentiles, token cost, prompt-injection testing. Rotate any credentials previously embedded in notebooks and use environment variables.
+
+### Technical competencies and search keywords
+
+Retrieval-Augmented Generation (RAG), LLMOps, dense semantic retrieval, document ingestion, embedding models, vector search, vector databases, LangChain, ChromaDB, Sentence Transformers, MiniLM, Groq, Llama 3.3, LangSmith, inference orchestration, context window, provenance, Gradio.
+
+---
+
 ## System at a glance
 
 | Plane | Components |
 |---|---|
-| Ingestion | PDF loading, chunking, BGE embeddings |
+| Ingestion | PDF loading, chunking, MiniLM embeddings |
 | Retrieval | Chroma vector store and similarity search |
 | Generation | Groq Llama 3.3 via LangChain |
 | Observability | LangSmith traces |
@@ -85,7 +112,7 @@ This project implements a Retrieval-Augmented Generation (RAG) chatbot that answ
 
 1. Load PDF using PyPDFLoader
 2. Split document into chunks using CharacterTextSplitter
-3. Generate embeddings using HuggingFace BGE
+3. Generate embeddings using HuggingFace MiniLM
 4. Store embeddings in Chroma Vector Database
 5. User asks a question through Gradio/Streamlit
 6. Question is converted into embeddings
@@ -103,7 +130,7 @@ flowchart TD
     C[LangChain Documents]
     D[CharacterTextSplitter]
     E[Text Chunks]
-    F[HuggingFace BGE Embeddings]
+    F[HuggingFace MiniLM Embeddings]
     G[Vector Embeddings]
     H[Chroma Vector Database]
 
@@ -159,7 +186,7 @@ flowchart TD
 
 - LangChain
 - ChromaDB
-- HuggingFace BGE Embeddings
+- HuggingFace MiniLM Embeddings
 - Groq (Llama 3.3 70B)
 - LangSmith
 - PyPDFLoader
