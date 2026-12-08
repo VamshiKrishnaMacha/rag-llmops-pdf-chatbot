@@ -8,6 +8,33 @@
 </p>
 <p align="center"><a href="#system-at-a-glance"><img alt="Explore" src="https://img.shields.io/badge/EXPLORE-SYSTEM-0f766e?style=for-the-badge"></a> <a href="#project-navigation"><img alt="Source" src="https://img.shields.io/badge/BROWSE-SOURCE-2563eb?style=for-the-badge"></a> <a href="https://github.com/VamshiKrishnaMacha/rag-llmops-pdf-chatbot/issues"><img alt="Issues" src="https://img.shields.io/badge/OPEN-ISSUES-334155?style=for-the-badge"></a></p>
 
+## From problem to solution
+
+<p align="center"><img src="assets/cinematic-storyboard.svg" width="100%" alt="Ask the document, not the internet. — visual explanation of the problem, mechanism and output"></p>
+
+### The problem
+
+When the answer is contained in a long document, an ordinary language model may lack the relevant text or answer without reliable context. Searching pages manually also takes effort.
+
+### The solution
+
+The notebook indexes PDF chunks using all-MiniLM-L6-v2 embeddings and Chroma, retrieves three relevant chunks, and passes them with the question to a Groq Llama 3.3 model. LangSmith tracing makes the execution path inspectable.
+
+### Understand the mechanism
+
+| Stage | Implementation and interpretation |
+|---|---|
+| **Ingestion** | PyPDFLoader; CharacterTextSplitter with chunk size 1,000 and overlap 200. |
+| **Retrieval** | Persistent Chroma vector store, dense similarity retrieval and k=3. |
+| **Generation** | RetrievalQA stuff chain, temperature zero, returned source documents and Gradio interface. |
+| **Validation** | Recommended: evaluate retrieval recall, faithfulness, answer relevance and trace latency; no measured benchmark is asserted. |
+
+<p align="center"><a href="RAG_integration_with_llmops.ipynb"><img alt="Notebook" src="https://img.shields.io/badge/Notebook-0f766e?style=for-the-badge"></a> <a href="screenshots/RAG_PDF_ChatBot.png"><img alt="Real interface screenshot" src="https://img.shields.io/badge/Real%20interface%20screenshot-315ca8?style=for-the-badge"></a> <a href="screenshots/Tracing.png"><img alt="Real trace screenshot" src="https://img.shields.io/badge/Real%20trace%20screenshot-334155?style=for-the-badge"></a></p>
+
+*The storyboard is conceptual. The two linked screenshots are existing project artifacts; no claim that all answers are correct is made.*
+
+---
+
 ## Engineering case study
 
 <p align="center"><img src="docs/engineering-blueprint.svg" width="100%" alt="Retrieval-Augmented Generation: implementation blueprint and configuration"></p>
